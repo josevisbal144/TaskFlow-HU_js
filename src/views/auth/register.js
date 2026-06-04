@@ -1,12 +1,7 @@
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Registro | TaskFlowSPA</title>
-  </head>
-  <body class="min-h-screen bg-gradient-to-b from-sky-50 via-white to-blue-100 text-slate-800">
-    <main class="grid min-h-screen lg:grid-cols-[0.95fr_1.05fr]">
+ 
+ export function renderRegister() {
+  return `
+<main class="grid min-h-screen lg:grid-cols-[0.95fr_1.05fr]">
       <section class="hidden border-r border-blue-100 bg-blue-600 p-10 text-white lg:flex lg:flex-col lg:justify-between">
         <a class="text-xl font-black tracking-tight" href="/src/views/home.html">TaskFlowSPA</a>
         <div>
@@ -29,7 +24,7 @@
             <a class="rounded-full border border-blue-200 px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50" href="/src/views/login.html">Ya tengo cuenta</a>
           </div>
 
-          <form class="mt-8 grid gap-5">
+          <form id="register-form" class="mt-8 grid gap-5">
             <div class="grid gap-5 md:grid-cols-2">
               <div>
                 <label class="mb-2 block text-sm font-medium text-slate-700" for="register-name">Nombre</label>
@@ -67,7 +62,32 @@
         </div>
       </section>
     </main>
+    `;
+}
 
-    <script type="module" src="../main.js"></script>
-  </body>
-</html>
+export function setupRegister() {
+    const nombre = document.getElementById("register-name");
+    const apellido = document.getElementById("register-lastname");
+    const email = document.getElementById("register-email");
+    const password = document.getElementById("register-password");
+    const role = document.getElementById("register-role");
+    const form = document.getElementById("register-form");
+    
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const newUser = {
+            name: nombre.value,
+            lastname: apellido.value,
+            email: email.value,
+            password: password.value,
+            roles: [role.value]
+        };
+
+      await  crearUsuario(newUser)
+      const response = await crearUsuario(newUser);
+      if (response) {
+        alert("Usuario creado exitosamente");
+      }
+    })
+
+    } 

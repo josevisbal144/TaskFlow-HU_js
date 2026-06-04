@@ -1,8 +1,8 @@
 import "./styles/global.css";
+import { renderRegister } from "./views/auth/register";
+
+
 
 const app = document.getElementById("app");
 
-app.innerHTML = `
-    <h1>TaskFlowSPA</h1>
-    <p>Bienvenido a TaskFlowSPA, tu aplicación de gestión de tareas.</p>
-    `;
+app.innerHTML = renderRegister();
