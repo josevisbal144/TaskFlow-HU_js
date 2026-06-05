@@ -1,5 +1,7 @@
- 
- export function renderRegister() {
+import { crearUsuario } from "../../services/users.service";
+
+
+export function renderRegister() {
   return `
 <main class="grid min-h-screen lg:grid-cols-[0.95fr_1.05fr]">
       <section class="hidden border-r border-blue-100 bg-blue-600 p-10 text-white lg:flex lg:flex-col lg:justify-between">
@@ -66,28 +68,28 @@
 }
 
 export function setupRegister() {
-    const nombre = document.getElementById("register-name");
-    const apellido = document.getElementById("register-lastname");
-    const email = document.getElementById("register-email");
-    const password = document.getElementById("register-password");
-    const role = document.getElementById("register-role");
-    const form = document.getElementById("register-form");
-    
-    form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        const newUser = {
-            name: nombre.value,
-            lastname: apellido.value,
-            email: email.value,
-            password: password.value,
-            roles: [role.value]
-        };
+  const nombre = document.getElementById("register-name");
+  const apellido = document.getElementById("register-lastname");
+  const email = document.getElementById("register-email");
+  const password = document.getElementById("register-password");
+  const role = document.getElementById("register-role");
+  const form = document.getElementById("register-form");
 
-      await  crearUsuario(newUser)
-      const response = await crearUsuario(newUser);
-      if (response) {
-        alert("Usuario creado exitosamente");
-      }
-    })
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const newUser = {
+      name: nombre.value,
+      lastname: apellido.value,
+      email: email.value,
+      password: password.value,
+      roles: [role.value]
+    };
 
-    } 
+    await crearUsuario(newUser)
+    const response = await crearUsuario(newUser);
+    if (response) {
+      alert("Usuario creado exitosamente");
+    }
+  })
+
+} 
